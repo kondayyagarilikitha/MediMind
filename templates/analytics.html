@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Analytics</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>🩺 AI Health Companion</h2>
+
+<div>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/history">History</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="dashboard">
+
+<h1>Health Analytics</h1>
+
+<div class="cards">
+
+<div class="health-card">
+
+<h3>Total Reports</h3>
+
+<p>{{ total_reports }}</p>
+
+</div>
+
+<div class="health-card">
+
+<h3>Average Score</h3>
+
+<p>{{ average_score }}</p>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="health-card">
+
+<h3>🟢 Low Risk</h3>
+
+<p>{{ low_count }}</p>
+
+</div>
+
+<div class="health-card">
+
+<h3>🟡 Medium Risk</h3>
+
+<p>{{ medium_count }}</p>
+
+</div>
+
+<div class="health-card">
+
+<h3>🔴 High Risk</h3>
+
+<p>{{ high_count }}</p>
+
+</div>
+
+</div>
+
+<div class="report-box">
+
+<h2>Health Score Trend</h2>
+
+<img
+src="{{ url_for('static',
+filename='charts/health_score.png') }}"
+width="700">
+
+</div>
+
+</div>
+
+</body>
+
+</html>

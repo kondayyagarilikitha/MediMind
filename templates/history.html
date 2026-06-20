@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Report History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🩺 AI Health Companion</h2>
+
+    <div>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/analytics">Analytics</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+<div class="dashboard">
+
+    <h1>📜 Your Report History</h1>
+
+    <p class="upload-text">
+        View all previously analyzed medical reports and their results.
+    </p>
+
+    {% if reports %}
+
+    <table class="history-table">
+
+        <tr>
+
+            <th>📄 Report Name</th>
+
+            <th>📊 Health Score</th>
+
+            <th>⚠️ Risk Level</th>
+
+        </tr>
+
+        {% for report in reports %}
+
+        <tr>
+
+            <td>{{ report[0] }}</td>
+
+            <td>{{ report[1] }}</td>
+
+            <td>{{ report[2] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <div class="upload-card">
+
+        <h2>No Reports Found</h2>
+
+        <p class="upload-text">
+            Upload your first medical report to begin analysis.
+        </p>
+
+        <a href="/dashboard">
+
+            <button>
+                Upload Report
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+    <div class="cards">
+
+        <div class="upload-card">
+
+            <h2>📈 Analytics Dashboard</h2>
+
+            <p class="upload-text">
+                View health trends, statistics and score analysis.
+            </p>
+
+            <a href="/analytics">
+
+                <button>
+                    Open Analytics
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

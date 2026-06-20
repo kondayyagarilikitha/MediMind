@@ -1,0 +1,47 @@
+MEDICAL REPORT
+
+Patient Name: John Smith
+
+Age: 45
+
+Gender: Male
+
+Date: 09-06-2026
+
+Blood Sugar (Fasting): 182 mg/dL
+
+Blood Pressure: 150/95 mmHg
+
+Hemoglobin: 11.2 g/dL
+
+Cholesterol: 245 mg/dL
+
+Heart Rate: 92 bpm
+
+BMI: 29.5
+
+Doctor's Notes:
+
+Patient shows signs of Hypertension and Elevated Blood Sugar levels.
+
+Hemoglobin is slightly below the normal range.
+
+Cholesterol levels are high.
+
+Lifestyle modifications and regular monitoring are recommended.
+
+Follow-up after 30 days.
+
+Diagnosis:
+
+Hypertension
+Prediabetes
+High Cholesterol
+
+Prescription:
+
+Metformin 500mg
+Amlodipine 5mg
+Atorvastatin 10mg
+
+End of Report

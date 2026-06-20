@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Health Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🩺 AI Health Companion</h2>
+
+    <div>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/history">History</a>
+
+        <a href="/analytics">Analytics</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+<div class="dashboard">
+
+    <h1>Medical Report Analysis</h1>
+
+    <div class="cards">
+
+        <div class="health-card">
+
+            <h3>Health Score</h3>
+
+            <p>{{ health_score }}/100</p>
+
+        </div>
+
+        <div class="health-card">
+
+            <h3>Risk Level</h3>
+
+            <p>{{ risk_level }}</p>
+
+        </div>
+
+    </div>
+
+    <div class="report-box">
+
+        <h2>📄 Extracted Report</h2>
+
+        <pre>{{ extracted_text }}</pre>
+
+    </div>
+
+    <div class="report-box">
+
+        <h2>🩺 Medical Terms</h2>
+
+        <ul>
+
+            {% for term in medical_terms %}
+
+                <li>{{ term }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="report-box">
+
+        <h2>📋 Health Summary (English)</h2>
+
+        <ul>
+
+            {% for item in english_summary %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="report-box">
+
+        <h2>📋 ఆరోగ్య సారాంశం (తెలుగు)</h2>
+
+        <ul>
+
+            {% for item in telugu_summary %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="report-box">
+
+        <h2>🤖 Machine Learning Prediction</h2>
+
+        <h3>
+            Predicted Risk Level :
+            {{ ml_risk }}
+        </h3>
+
+    </div>
+
+    <div class="report-box">
+
+        <h2>🔍 Disease Risk Prediction</h2>
+
+        <ul>
+
+            {% for prediction in predictions %}
+
+                <li>{{ prediction }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="report-box">
+
+        <h2>💡 AI Health Recommendations</h2>
+
+        <ul>
+
+            {% for recommendation in recommendations %}
+
+                <li>{{ recommendation }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <!-- DOWNLOAD PDF REPORT -->
+
+    <div class="report-box">
+
+        <h2>📥 Download Report</h2>
+
+        <p>
+            Download your complete AI-generated health analysis report.
+        </p>
+
+        <a href="/download_report">
+
+            <button>
+                📄 Download AI Report
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

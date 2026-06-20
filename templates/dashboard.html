@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Health Companion Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🩺 AI Health Companion</h2>
+
+    <div>
+
+        <a href="/history">History</a>
+
+        <a href="/analytics">Analytics</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+<div class="dashboard">
+
+    <h1>Welcome {{ username }}</h1>
+
+    <!-- TOP CARDS -->
+
+    <div class="cards">
+
+        <div class="health-card">
+
+            <h3>📊 Health Score</h3>
+
+            <p>Upload Report</p>
+
+        </div>
+
+        <div class="health-card">
+
+            <h3>⚠️ Risk Level</h3>
+
+            <p>Calculated After Analysis</p>
+
+        </div>
+
+        <div class="health-card">
+
+            <h3>📁 Reports</h3>
+
+            <p>Check History</p>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN SECTION -->
+
+    <div class="dashboard-layout">
+
+        <!-- LEFT SIDE -->
+
+        <div class="dashboard-left">
+
+            <div class="upload-card">
+
+                <h2>📄 Upload Medical Report</h2>
+
+                <p class="upload-text">
+                    Upload your PDF medical report and get:
+                </p>
+
+                <ul style="margin-top:15px; margin-left:20px;">
+
+                    <li>English Summary</li>
+
+                    <li>Telugu Summary</li>
+
+                    <li>Health Score</li>
+
+                    <li>Risk Analysis</li>
+
+                    <li>Medical Term Simplification</li>
+
+                    <li>Disease Prediction</li>
+
+                    <li>ML Risk Prediction</li>
+
+                </ul>
+
+                <br>
+
+                <form action="/upload"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <input
+                        type="file"
+                        name="report"
+                        accept=".pdf"
+                        required>
+
+                    <button type="submit">
+                        Upload Report
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="cards">
+
+                <div class="upload-card">
+
+                    <h2>📜 Report History</h2>
+
+                    <p class="upload-text">
+                        View all previously analyzed reports.
+                    </p>
+
+                    <a href="/history">
+
+                        <button>
+                            Open History
+                        </button>
+
+                    </a>
+
+                </div>
+
+                <div class="upload-card">
+
+                    <h2>📈 Analytics Dashboard</h2>
+
+                    <p class="upload-text">
+                        View health trends and report statistics.
+                    </p>
+
+                    <a href="/analytics">
+
+                        <button>
+                            Open Analytics
+                        </button>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE CHATBOT -->
+
+        <div class="chatbot-sidebar">
+
+            <h2>🤖 AI Health Chatbot</h2>
+
+            <form action="/chatbot" method="POST">
+
+                <input
+                    type="text"
+                    name="question"
+                    placeholder="Ask a health question..."
+                    required>
+
+                <button type="submit">
+                    Ask
+                </button>
+
+            </form>
+
+            <div class="chatbot-info">
+
+                <h3>Try Asking:</h3>
+
+                <ul>
+
+                    <li>What is diabetes?</li>
+
+                    <li>How to reduce blood pressure?</li>
+
+                    <li>How to increase hemoglobin?</li>
+
+                    <li>What is cholesterol?</li>
+
+                    <li>Foods for heart health?</li>
+
+                    <li>How much water should I drink?</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>
